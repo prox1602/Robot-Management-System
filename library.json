@@ -1,0 +1,17 @@
+{
+  "name": "Robot Management System",
+  "version": "1.0.0",
+  "description": "A lightweight, controller-based framework for building modular ESP32 applications with non-blocking timers and shared services.",
+  "keywords": ["framework", "robotics", "ros-lite", "non-blocking"],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/prox1602/Robot-Management-System.git"
+  },
+  "authors": [
+    {
+      "name": "prox1602"
+    }
+  ],
+  "frameworks": ["arduino"],
+  "platforms": ["*"]
+}
