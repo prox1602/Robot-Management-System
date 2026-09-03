@@ -31,6 +31,11 @@ void DeviceController::addPost(IPost* post)
     _Posts.push_back(post);
 }
 
+void DeviceController::addSignal(ISignal* signal)
+{
+    _Signals.push_back(signal);
+}
+
 bool DeviceController::doesServiceExists(const String& name)
 {
     for(auto* obj : _Services)
@@ -74,11 +79,37 @@ bool DeviceController::doesPostExists(const String& name)
     return false;
 }
 
+bool DeviceController::doesSignalExists(const String& name)
+{
+    for(auto* sig : _Signals)
+    {
+        if(sig->getName() == name)
+            return true;
+    }
+    return false;   
+}
+
+bool DeviceController::doesTriggerExists(const String& name)
+{
+    for(auto* tr : _Signals)
+    {
+        if(tr->getName() == name && tr->isTrigger())
+            return true;
+    }
+    return false;  
+}
+
+void DeviceController::addReaction(Reaction* reaction)
+{
+    _Reactions.push_back(reaction);
+}
+
 void DeviceController::setup()
 {
     for(auto obj : _Controllers)
     {
-        obj->setup();
+        if(obj)
+            obj->setup();
     }
 }
 
@@ -86,6 +117,13 @@ void DeviceController::update()
 {
     for(auto obj : _Controllers)
     {
-        obj->update();
+        if(obj)
+            obj->update();
+    }
+
+    for(auto obj : _Reactions)
+    {
+        if(obj)
+            obj->update();
     }
 }

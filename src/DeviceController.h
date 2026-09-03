@@ -9,6 +9,9 @@
 #include "Rythmer.h"
 #include "TaskAlarm.h"
 #include "SequenceRythmer.h"
+#include "RMS_Signal.h"
+#include "Trigger.h"
+#include "Reaction.h"
 
 
 class DeviceController
@@ -23,6 +26,10 @@ class DeviceController
 
     std::vector<IPost*> _Posts;
 
+    std::vector<ISignal*> _Signals;
+
+    std::vector<Reaction*> _Reactions;
+
     DeviceController() = default;
 
 public:
@@ -34,6 +41,9 @@ public:
     void addBuffer(IBuffer* buffer);
     void addDataBase(IDataBase* database);
     void addPost(IPost* post);
+
+    void addSignal(ISignal* signal);
+    void addReaction(Reaction* reaction);
 
 
     template <typename T>
@@ -154,6 +164,59 @@ public:
             return getPost<T>(name);
         }
         else return createPost<T>(name);
+    }
+
+    template <typename T>
+    Signal<T>* createSignal(const String& name)
+    {
+        return new Signal<T>(name);
+    }
+
+    template <typename T>
+    Signal<T>* getSignal(const String& name)
+    {
+        for(auto* sig : _Signals)
+        {
+            if(sig->getName() == name)
+                return static_cast<Signal<T>*>(sig);
+        }
+
+        return nullptr;
+    }
+
+    bool doesSignalExists(const String& name);
+
+    template <typename T>
+    Signal<T>* getSignalOrCreate(const String& name)
+    {
+        if(doesSignalExists(name))
+            return getSignal<T>(name);
+        else return createSignal<T>(name);
+    }
+
+    Trigger* createTrigger(const String& name)
+    {
+        return new Trigger(name);
+    }
+
+    Trigger* getTrigger(const String& name)
+    {
+        for(auto* tr : _Signals)
+        {
+            if(tr->getName() == name && tr->isTrigger())
+                return static_cast<Trigger*>(tr);
+        }
+
+        return  nullptr;
+    }
+
+    bool doesTriggerExists(const String& name);
+
+    Trigger* getTriggerOrCreate(const String& name)
+    {
+        if(doesTriggerExists(name))
+            return getTrigger(name);
+        else return createTrigger(name);
     }
 
     void setup();
