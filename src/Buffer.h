@@ -13,7 +13,7 @@ public:
 
     void push(const T& value)
     {
-        _Values.back(value);
+        _Values.push(value);
     }
 
     T read() const
