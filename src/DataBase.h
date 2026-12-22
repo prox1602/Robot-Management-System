@@ -15,6 +15,16 @@ public:
         _Datas.push_back(element);
     }
 
+    T readElement(int element_index) const
+    {
+        return _Datas[element_index];
+    }
+
+    void setData(std::vector<T> data)
+    {
+        _Datas = data;
+    }
+
     std::vector<T>& getAll()
     {
         return _Datas;
