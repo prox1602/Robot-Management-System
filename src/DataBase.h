@@ -20,7 +20,7 @@ public:
         return _Datas[element_index];
     }
 
-    void setData(std::vector<T> data)
+    void setData(const std::vector<T> &data)
     {
         _Datas = data;
     }
